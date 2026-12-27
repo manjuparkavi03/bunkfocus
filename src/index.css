@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: #0f1115;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bunk-bg text-stone-200 antialiased;
+    margin: 0;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 2px solid #f59e0b;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  input[type='range'] {
+    accent-color: #f59e0b;
+  }
+  ::selection {
+    background: #f59e0b;
+    color: #0f1115;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-bunk-line bg-bunk-card p-4 sm:p-5;
+  }
+  .btn-primary {
+    @apply rounded-xl bg-amber-500 px-5 py-3 font-semibold text-bunk-bg hover:bg-amber-400 active:bg-amber-600;
+  }
+  .btn-ghost {
+    @apply rounded-xl border border-bunk-line px-4 py-3 text-stone-300 hover:border-amber-500/60 hover:text-amber-300;
+  }
+  /* faint horizontal slats, like the boards under a top bunk */
+  .slats {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 19px,
+      rgba(245, 158, 11, 0.07) 19px,
+      rgba(245, 158, 11, 0.07) 20px
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
